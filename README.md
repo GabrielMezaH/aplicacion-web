@@ -79,13 +79,8 @@ Si usó `iniciar.sh`, un solo `Ctrl + C` detiene ambos.
 
 ## Publicar en Netlify
 
-El archivo `netlify.toml` ya indica que el sitio se construye desde `frontend/` (no desde la raíz del repo). Tras conectar el repositorio en Netlify, no hace falta cambiar la carpeta de publicación manualmente.
+Conecte el repositorio en Netlify; el archivo `netlify.toml` define el build del front-end y la API en `netlify/functions/`. La URL pública (ej. `https://biblioteca-digital.netlify.app`) sirve la interfaz y las rutas `/api/libros`.
 
-1. En Netlify: **Site configuration → Build & deploy** y confirme que usa el `netlify.toml` del repositorio.
-2. El **back-end** no corre en Netlify. Despliéguelo en [Render](https://render.com) con el archivo `render.yaml` del repo (o ejecute el back-end en otro servidor).
-3. Cuando tenga la URL del API (ej. `https://biblioteca-api.onrender.com`), en Netlify agregue la variable de entorno:
-   - Nombre: `VITE_API_URL`
-   - Valor: `https://SU-API.onrender.com/api`
-4. Vuelva a desplegar el sitio en Netlify (**Deploys → Trigger deploy**).
+Para desarrollo local sigue siendo necesario el back-end en `backend/` (puerto 3001).
 
 Repositorio: https://github.com/GabrielMezaH/aplicacion-web

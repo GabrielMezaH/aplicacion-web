@@ -1,13 +1,23 @@
-# Netlify: el front-end está en la carpeta frontend/
 [build]
-  base = "frontend"
-  command = "npm run build"
-  publish = "dist"
+  command = "cd frontend && npm install && npm run build"
+  publish = "frontend/dist"
 
 [build.environment]
   NODE_VERSION = "20"
 
-# React Router: rutas como /catalogo deben servir index.html
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/api/libros"
+  to = "/.netlify/functions/libros"
+  status = 200
+
+[[redirects]]
+  from = "/api/libros/*"
+  to = "/.netlify/functions/libros/:splat"
+  status = 200
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
