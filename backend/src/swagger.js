@@ -6,8 +6,7 @@ const opciones = {
     info: {
       title: "API Biblioteca Digital",
       version: "1.0.0",
-      description:
-        "API REST para la gestión de libros. Documentación generada con Swagger.",
+      description: "API REST para el catálogo de libros.",
     },
     servers: [
       {
