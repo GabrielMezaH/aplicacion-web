@@ -1,15 +1,56 @@
 # Biblioteca Digital
 
-Aplicación para administrar un catálogo de libros. El servidor expone una API REST y la página web consume esa API para listar, crear, editar y borrar registros.
+Hola. Este proyecto es una aplicación web para llevar el catálogo de una biblioteca: ver libros, agregar nuevos, editarlos, marcar si están disponibles o prestados y eliminarlos cuando haga falta.
 
-## Qué necesita para ejecutarlo
+Está hecho con **React** en el front y **Node.js con Express** en el back. En internet también corre la API mediante funciones de Netlify, así que la versión publicada funciona sola sin instalar nada.
 
-- Node.js 18 o superior (con npm)
-- Dos terminales abiertas, o el script `iniciar.sh` si ya tiene Node instalado
+---
 
-## Cómo ponerlo en marcha
+## Verlo en línea (sin instalar)
 
-### Opción rápida (un solo comando)
+Si solo quiere probarlo, abra esto en el navegador:
+
+**https://bibloteca-digital.netlify.app**
+
+> El enlace dice *bibloteca* (así quedó nombrado el sitio en Netlify). Si busca `biblioteca-digital` con otra ortografía, puede toparse con otra página que no es este proyecto.
+
+**Repositorio del código:** https://github.com/GabrielMezaH/aplicacion-web
+
+---
+
+## Qué puede hacer ahí
+
+- **Inicio:** resumen de cuántos libros hay y cuántos están disponibles.
+- **Catálogo:** lista de libros con filtro (todos, disponibles, no disponibles).
+- **Nuevo libro:** formulario para registrar título, autor e ISBN.
+- **Editar / Eliminar:** botones en cada tarjeta del catálogo.
+- **Acerca de:** datos básicos del proyecto y de la API.
+
+En la computadora, si levanta el proyecto en local, la documentación de la API con **Swagger** queda en http://localhost:3001/api-docs
+
+---
+
+## Cómo probarlo (paso a paso)
+
+Sirve tanto en la página de Netlify como en local:
+
+1. Entre a **Catálogo** — deberían aparecer dos libros de ejemplo.
+2. Vaya a **Nuevo libro**, complete los campos y guarde. Tiene que salir en la lista.
+3. Pulse **Editar**, cambie algo y guarde de nuevo.
+4. Pruebe el **filtro** arriba del catálogo.
+5. **Elimine** un libro y confirme; ya no debe verse.
+
+En local, un paso extra: abra Swagger y ejecute `GET /api/libros` para ver la respuesta en JSON.
+
+**Nota:** en local los datos viven en memoria. Si reinicia el servidor del back-end, vuelven los libros que trae el código por defecto. En Netlify pasa algo parecido al redeploy.
+
+---
+
+## Correrlo en su computadora
+
+Necesita **Node.js 18 o superior** (con npm).
+
+### Forma rápida
 
 Desde la carpeta del proyecto:
 
@@ -18,9 +59,13 @@ chmod +x iniciar.sh
 ./iniciar.sh
 ```
 
-### Opción manual (recomendada para revisión)
+Eso enciende el back y el front a la vez. Luego abra http://localhost:5173
 
-**Paso 1 — Servidor (API)**
+Para apagarlo: `Ctrl + C` en esa terminal.
+
+### Forma manual (dos terminales)
+
+**Terminal 1 — API**
 
 ```bash
 cd backend
@@ -28,11 +73,9 @@ npm install
 npm run dev
 ```
 
-Debe aparecer el mensaje del puerto 3001. No cierre esta terminal.
+Cuando diga que está en el puerto **3001**, déjela abierta.
 
-**Paso 2 — Interfaz web**
-
-En otra terminal:
+**Terminal 2 — página web**
 
 ```bash
 cd frontend
@@ -40,49 +83,39 @@ npm install
 npm run dev
 ```
 
-Abra en el navegador: **http://localhost:5173**
+Abra http://localhost:5173
 
-> Si la página carga pero el catálogo sale vacío o con error, verifique que el paso 1 siga activo.
+Si la página abre pero el catálogo da error, casi siempre es porque la terminal del back-end no está corriendo.
 
-## Direcciones útiles
-
-| Qué | URL |
-|-----|-----|
+| Para qué | Dirección |
+|----------|-----------|
 | Aplicación | http://localhost:5173 |
-| API (listado de libros) | http://localhost:3001/api/libros |
-| Documentación Swagger | http://localhost:3001/api-docs |
+| API | http://localhost:3001/api/libros |
+| Swagger | http://localhost:3001/api-docs |
 
-## Cómo probar la aplicación (guía para evaluación)
+---
 
-1. Entrar a **Catálogo**: deben verse al menos dos libros de ejemplo.
-2. Ir a **Nuevo libro**, llenar título, autor e ISBN, guardar. El libro debe aparecer en el catálogo.
-3. Pulsar **Editar** en un libro, cambiar un dato y guardar.
-4. Usar el filtro (Todos / Disponibles / No disponibles) y comprobar que la lista cambia.
-5. **Eliminar** un libro y confirmar; debe desaparecer del listado.
-6. Abrir **http://localhost:3001/api-docs** y probar `GET /api/libros` desde Swagger.
-
-El back-end guarda los datos en memoria: al reiniciar el servidor vuelven los libros iniciales (los que trae el código por defecto).
-
-## Estructura del repositorio
+## Cómo está organizado el código
 
 ```
-backend/    → Express, rutas /api/libros, Swagger
-frontend/   → React (Vite), formularios y catálogo
-docs/       → Documento de la actividad (entrega en PDF)
+aplicacion-web/
+├── backend/          → API REST (Express) y Swagger
+├── frontend/         → Interfaz en React (Vite)
+├── netlify/
+│   └── functions/    → API en producción (Netlify)
+├── netlify.toml      → Configuración del despliegue
+├── iniciar.sh        → Arranca back + front en local
+└── README.md         → Este archivo
 ```
 
-## Detener los servicios
+---
 
-En cada terminal donde corrió el proyecto: `Ctrl + C`.
+## Si va a desplegarlo usted mismo en Netlify
 
-Si usó `iniciar.sh`, un solo `Ctrl + C` detiene ambos.
+El repo ya trae `netlify.toml`. Conecte el repositorio en Netlify y use la configuración del archivo; no hace falta publicar desde la raíz del proyecto.
 
-## Publicar en Netlify
+La API en producción está en `netlify/functions/`. El front se construye desde `frontend/` y se publica en `frontend/dist`.
 
-Conecte el repositorio en Netlify; el archivo `netlify.toml` define el build del front-end y la API en `netlify/functions/`.
+---
 
-**Sitio en producción:** https://bibloteca-digital.netlify.app
-
-Para desarrollo local sigue siendo necesario el back-end en `backend/` (puerto 3001).
-
-Repositorio: https://github.com/GabrielMezaH/aplicacion-web
+Cualquier duda con la instalación o la prueba, el flujo de arriba es el que usamos nosotros para revisar que todo funcione. Gracias por mirar el proyecto.
