@@ -76,3 +76,16 @@ docs/       → Documento de la actividad (entrega en PDF)
 En cada terminal donde corrió el proyecto: `Ctrl + C`.
 
 Si usó `iniciar.sh`, un solo `Ctrl + C` detiene ambos.
+
+## Publicar en Netlify
+
+El archivo `netlify.toml` ya indica que el sitio se construye desde `frontend/` (no desde la raíz del repo). Tras conectar el repositorio en Netlify, no hace falta cambiar la carpeta de publicación manualmente.
+
+1. En Netlify: **Site configuration → Build & deploy** y confirme que usa el `netlify.toml` del repositorio.
+2. El **back-end** no corre en Netlify. Despliéguelo en [Render](https://render.com) con el archivo `render.yaml` del repo (o ejecute el back-end en otro servidor).
+3. Cuando tenga la URL del API (ej. `https://biblioteca-api.onrender.com`), en Netlify agregue la variable de entorno:
+   - Nombre: `VITE_API_URL`
+   - Valor: `https://SU-API.onrender.com/api`
+4. Vuelva a desplegar el sitio en Netlify (**Deploys → Trigger deploy**).
+
+Repositorio: https://github.com/GabrielMezaH/aplicacion-web

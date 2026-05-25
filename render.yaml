@@ -1,0 +1,12 @@
+# Despliegue del back-end en Render (plan gratuito)
+# https://render.com → New → Blueprint → conectar este repositorio
+services:
+  - type: web
+    name: biblioteca-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
