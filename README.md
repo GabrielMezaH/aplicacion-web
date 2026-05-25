@@ -79,7 +79,9 @@ Si usó `iniciar.sh`, un solo `Ctrl + C` detiene ambos.
 
 ## Publicar en Netlify
 
-Conecte el repositorio en Netlify; el archivo `netlify.toml` define el build del front-end y la API en `netlify/functions/`. La URL pública (ej. `https://biblioteca-digital.netlify.app`) sirve la interfaz y las rutas `/api/libros`.
+Conecte el repositorio en Netlify; el archivo `netlify.toml` define el build del front-end y la API en `netlify/functions/`.
+
+**Sitio en producción:** https://bibloteca-digital.netlify.app
 
 Para desarrollo local sigue siendo necesario el back-end en `backend/` (puerto 3001).
 
