@@ -108,14 +108,3 @@ aplicacion-web/
 └── README.md         → Este archivo
 ```
 
----
-
-## Si va a desplegarlo usted mismo en Netlify
-
-El repo ya trae `netlify.toml`. Conecte el repositorio en Netlify y use la configuración del archivo; no hace falta publicar desde la raíz del proyecto.
-
-La API en producción está en `netlify/functions/`. El front se construye desde `frontend/` y se publica en `frontend/dist`.
-
----
-
-Cualquier duda con la instalación o la prueba, el flujo de arriba es el que usamos nosotros para revisar que todo funcione. Gracias por mirar el proyecto.
